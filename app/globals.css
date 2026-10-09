@@ -141,7 +141,6 @@ body { margin: 0; min-width: 320px; background: #002d78; color: #fff; font-famil
 .footer-brand-mark small { margin-bottom: 6px; font-size: 8px; font-weight: 900; letter-spacing: .32em; }
 .footer-brand-mark strong { color: #ffd500; font-size: 36px; font-weight: 1000; letter-spacing: -.045em; text-shadow: 0 3px 0 #ad8100; }
 .footer-brand-mark span { margin-top: 6px; font-size: 12px; font-weight: 900; letter-spacing: .38em; }
-.footer-number { margin-top: 5px; color: #fff; font-size: 56px; font-weight: 1000; font-style: italic; line-height: .9; letter-spacing: -.05em; text-shadow: 3px 4px 0 #00143a; }
 .footer-brand > p { max-width: 315px; margin: 20px 0 18px; color: #bac9e3; font-size: 13px; line-height: 1.65; }
 .footer-socials { display: flex; gap: 9px; }
 .footer-socials a { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(255 255 255 / 22%); border-radius: 50%; background: rgb(255 255 255 / 7%); color: #fff; font-size: 20px; font-weight: 900; text-decoration: none; transition: .2s ease; }

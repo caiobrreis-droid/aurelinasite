@@ -55,14 +55,14 @@ export default function Home() {
   return (
     <main id="inicio" className="site-shell">
       <div className="campaign-canvas" aria-label="Site da campanha de Aurelina Medeiros">
-        <img className="campaign-art" src="/aurelina-layout-2026.jpg" alt="Aurelina Medeiros, deputada estadual 44222 — A amiga de sempre" />
+        <img className="campaign-art" src="/aurelina-layout-2026.jpg" alt="Aurelina Medeiros, Deputada Estadual — A amiga de sempre" />
 
         <section className="mobile-campaign" aria-label="Apresentação de Aurelina Medeiros">
           <header className="mobile-campaign-header">
-            <a className="mobile-brand" href="#inicio" aria-label="Aurelina Medeiros 44222">
+            <a className="mobile-brand" href="#inicio" aria-label="Aurelina Medeiros — Deputada Estadual">
               <small>DEPUTADA ESTADUAL</small>
               <strong>AURELINA</strong>
-              <span>MEDEIROS • 44222</span>
+              <span>MEDEIROS</span>
             </a>
             <a className="mobile-instagram" href="https://www.instagram.com/aurelinamedeirosoficial/" target="_blank" rel="noreferrer" aria-label="Instagram oficial">◎</a>
           </header>
@@ -273,7 +273,7 @@ export default function Home() {
                 <strong>AURELINA</strong>
                 <span>MEDEIROS</span>
               </div>
-              <div className="footer-number">44222</div>
+
               <p>A amiga de sempre. Experiência, trabalho e compromisso com o povo de Roraima.</p>
               <div className="footer-socials" aria-label="Redes e canais oficiais">
                 <a href="https://www.instagram.com/aurelinamedeirosoficial/" target="_blank" rel="noreferrer" aria-label="Instagram oficial">◎</a>
