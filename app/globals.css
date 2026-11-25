@@ -197,8 +197,9 @@ a { color: inherit; }
 .pillar p { margin: 0; color: rgb(255 255 255 / 66%); font-size: 14px; line-height: 1.6; }
 
 /* ════════════════════════ BANDEIRAS ════════════════════════ */
-.block-flags { background: linear-gradient(180deg, var(--ink), #00235f 60%, #002b72); overflow: hidden; }
-.block-flags::before { position: absolute; inset: 0; background: repeating-conic-gradient(from 180deg at 50% 120%, rgb(255 255 255 / 3.5%) 0 2deg, transparent 2deg 9deg); content: ''; pointer-events: none; }
+.block-flags { background: radial-gradient(900px 520px at 88% 0%, rgb(47 123 255 / 22%), transparent 65%), radial-gradient(700px 420px at 0% 100%, rgb(255 212 0 / 7%), transparent 60%), linear-gradient(180deg, var(--ink), #00215a 55%, #002668); overflow: hidden; }
+.block-flags::before { position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask: radial-gradient(ellipse 80% 70% at 50% 30%, #000, transparent 75%); mask: radial-gradient(ellipse 80% 70% at 50% 30%, #000, transparent 75%); content: ''; pointer-events: none; }
+.block-flags::after { position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 212 0 / 35%), transparent); content: ''; pointer-events: none; }
 .flags-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
 .flags-head .lead { max-width: 400px; margin: 0; }
 .flags { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
