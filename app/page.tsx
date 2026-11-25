@@ -2,10 +2,10 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import materiasData from './materias.json';
-import RoraimaScene from './RoraimaScene';
+import HeroBackdrop from './HeroBackdrop';
 import {
   Arrow, ArrowUpRight, Bulb, Calendar, Cap, Check, Doc, Facebook, Hands, Heart, Instagram,
-  Leaf, Mountain, People, Road, Scale, Search, Shield, Star, Whatsapp, Youtube,
+  Leaf, People, Road, Scale, Search, Shield, Star, Whatsapp, Youtube,
 } from './icons';
 
 const INSTAGRAM = 'https://www.instagram.com/aurelinamedeirosoficial/';
@@ -43,16 +43,6 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 const fmt = (n: number) => n.toLocaleString('pt-BR');
 const materiasIndex = materiasData.materias.map((m) => ({ ...m, _t: norm(`${m.tipo} ${m.numero} ${m.ano} ${m.ementa}`) }));
 const matchTema = (texto: string, tema: TemaKey) => tema === 'TODOS' || TEMAS.find((t) => t.key === tema)!.terms.some((term) => texto.includes(term));
-
-function SplitWord({ text, delay = 0, className }: { text: string; delay?: number; className?: string }) {
-  return (
-    <span className={`split ${className ?? ''}`} aria-label={text}>
-      {[...text].map((c, i) => (
-        <span key={i} aria-hidden="true" style={{ animationDelay: `${delay + i * 0.045}s` }}>{c === ' ' ? ' ' : c}</span>
-      ))}
-    </span>
-  );
-}
 
 export default function Home() {
   const [message, setMessage] = useState('');
@@ -120,27 +110,6 @@ export default function Home() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     cleanups.push(() => window.removeEventListener('scroll', onScroll));
-
-    // Parallax por mouse no hero (com suavização)
-    const hero = heroRef.current;
-    if (hero && fine && !reduce) {
-      let tx = 0; let ty = 0; let cx = 0; let cy = 0; let loop = 0;
-      const tick = () => {
-        cx += (tx - cx) * 0.06;
-        cy += (ty - cy) * 0.06;
-        hero.style.setProperty('--px', cx.toFixed(4));
-        hero.style.setProperty('--py', cy.toFixed(4));
-        loop = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
-      };
-      const move = (e: PointerEvent) => {
-        const r = hero.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-        if (!loop) loop = requestAnimationFrame(tick);
-      };
-      hero.addEventListener('pointermove', move);
-      cleanups.push(() => { hero.removeEventListener('pointermove', move); cancelAnimationFrame(loop); });
-    }
 
     // Revelação ao rolar
     const reveal = new IntersectionObserver((entries) => {
@@ -269,21 +238,21 @@ export default function Home() {
 
       {/* ───────────── HERO ───────────── */}
       <section id="inicio" ref={heroRef} className="hero" aria-labelledby="hero-title">
-        <RoraimaScene />
+        <HeroBackdrop />
 
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="hero-kicker reveal-up" style={{ animationDelay: '.1s' }}>
-              <Star className="kstar" /> Roraima no coração
+              Deputada Estadual <i aria-hidden="true" /> Roraima
             </p>
-            <h1 id="hero-title" className="hero-title">
-              <SplitWord text="A amiga de" delay={0.25} className="t1" />
-              <SplitWord text="Sempre!" delay={0.7} className="t2" />
+            <h1 id="hero-title" className="hero-title reveal-up" style={{ animationDelay: '.2s' }}>
+              <span className="t1">A amiga de</span>
+              <span className="t2">sempre.</span>
             </h1>
-            <p className="hero-lead reveal-up" style={{ animationDelay: '1.1s' }}>
-              Experiência, trabalho e compromisso com o povo de Roraima — do lavrado ao Monte Roraima.
+            <p className="hero-lead reveal-up" style={{ animationDelay: '.35s' }}>
+              Experiência, trabalho e compromisso com o povo de Roraima — de Boa Vista a todos os municípios do estado.
             </p>
-            <div className="hero-ctas reveal-up" style={{ animationDelay: '1.25s' }}>
+            <div className="hero-ctas reveal-up" style={{ animationDelay: '.45s' }}>
               <a className="btn btn-gold btn-lg magnetic" href="#atuacao">
                 <span>Projetos e indicações</span> <Arrow className="ico ico-move" />
               </a>
@@ -291,27 +260,17 @@ export default function Home() {
                 <Instagram className="ico" /> <span>Acompanhe no Instagram</span>
               </a>
             </div>
-            <ul className="hero-proof reveal-up" style={{ animationDelay: '1.4s' }} aria-label="Destaques">
+            <ul className="hero-proof reveal-up" style={{ animationDelay: '.55s' }} aria-label="Destaques">
               <li><b>31</b><span>anos de<br />atuação</span></li>
               <li><b>{fmt(materiasData.totals.total)}</b><span>matérias<br />apresentadas</span></li>
               <li><b>{fmt(materiasData.totals.projetos)}</b><span>projetos<br />de lei</span></li>
             </ul>
           </div>
 
-          <div className="hero-portrait reveal-zoom" style={{ animationDelay: '.35s' }}>
+          <div className="hero-portrait reveal-zoom" style={{ animationDelay: '.25s' }}>
             <div className="halo" aria-hidden="true" />
             <div className="arch">
-              <div className="arch-ring" aria-hidden="true" />
               <div className="arch-photo" role="img" aria-label="Foto de Aurelina Medeiros sorrindo, de blusa azul" />
-              <div className="arch-shine" aria-hidden="true" />
-            </div>
-            <div className="float-card fc-1" aria-hidden="true">
-              <span className="fc-ico"><Mountain /></span>
-              <span><b>Roraima</b><small>Do Monte ao lavrado</small></span>
-            </div>
-            <div className="float-card fc-2" aria-hidden="true">
-              <span className="fc-ico green"><Check /></span>
-              <span><b>{fmt(materiasData.totals.indicacoes)} indicações</b><small>em defesa dos municípios</small></span>
             </div>
             <div className="nameplate" aria-hidden="true">
               <small>DEPUTADA ESTADUAL</small>
