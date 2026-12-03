@@ -53,6 +53,7 @@ export default function Home() {
   const [busca, setBusca] = useState('');
   const [tipo, setTipo] = useState<'TODOS' | 'PL' | 'IND'>('TODOS');
   const [tema, setTema] = useState<TemaKey>('TODOS');
+  const [soAprovados, setSoAprovados] = useState(false);
   const [ano, setAno] = useState('TODOS');
   const [ordenacao, setOrdenacao] = useState('RECENTES');
   const [limite, setLimite] = useState(12);
@@ -91,6 +92,7 @@ export default function Home() {
     const termo = norm(busca.trim());
     const lista = materiasIndex.filter((m) =>
       (tipo === 'TODOS' || m.tipo === tipo)
+      && (!soAprovados || m.aprovado)
       && (ano === 'TODOS' || m.ano === Number(ano))
       && matchTema(m._t, tema)
       && (!termo || m._t.includes(termo)));
@@ -99,13 +101,22 @@ export default function Home() {
       if (ordenacao === 'NUMERO') return a.numero - b.numero || b.ano - a.ano;
       return b.dataApresentacao.localeCompare(a.dataApresentacao) || b.numero - a.numero;
     });
-  }, [ano, busca, materiasIndex, ordenacao, tipo, tema]);
+  }, [ano, busca, materiasIndex, ordenacao, soAprovados, tipo, tema]);
 
   function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.currentTarget.reset();
     setMessage('Cadastro realizado! Obrigada por fazer parte dessa causa.');
     window.setTimeout(() => setMessage(''), 4200);
+  }
+
+  function verAprovados() {
+    setSoAprovados(true);
+    setTipo('TODOS');
+    setTema('TODOS');
+    setBusca('');
+    setLimite(12);
+    document.getElementById('materias')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function abrirTema(key: TemaKey) {
@@ -407,6 +418,7 @@ export default function Home() {
             <div className="stat spot s-blue"><span className="stat-ico"><Doc /></span><p><strong data-count={dados.totals.total}>0</strong><b>Matérias</b><small>registradas</small></p></div>
             <div className="stat spot s-green"><span className="stat-ico"><Scale /></span><p><strong data-count={dados.totals.projetos}>0</strong><b>Projetos de Lei</b><small>apresentados</small></p></div>
             <div className="stat spot s-purple"><span className="stat-ico"><Bulb /></span><p><strong data-count={dados.totals.indicacoes}>0</strong><b>Indicações</b><small>realizadas</small></p></div>
+            <button type="button" className="stat stat-aprovados spot" onClick={verAprovados}><span className="stat-ico"><Check /></span><p><strong data-count={dados.totals.aprovados}>0</strong><b>Projetos aprovados</b><small>ver todos →</small></p></button>
             <div className="stat spot s-gold"><span className="stat-ico"><Calendar /></span><p><strong data-count={31}>0</strong><b>Anos de atuação</b><small>dedicada a Roraima</small></p></div>
           </div>
 
@@ -434,6 +446,10 @@ export default function Home() {
             </div>
 
             <div className="chips" role="group" aria-label="Filtrar por tema">
+              <button type="button" className={soAprovados ? 'chip chip-aprovados is-on' : 'chip chip-aprovados'} aria-pressed={soAprovados} onClick={() => { setSoAprovados((v) => !v); setLimite(12); }}>
+                <Star className="ico" /> Só aprovados <span className="chip-count">{fmt(dados.totals.aprovados)}</span>
+              </button>
+              <span className="chips-sep" aria-hidden="true" />
               <button type="button" className={tema === 'TODOS' ? 'chip is-on' : 'chip'} aria-pressed={tema === 'TODOS'} onClick={() => { setTema('TODOS'); setLimite(12); }}>Todos os temas</button>
               {TEMAS.map(({ key, label, icon: Icon }) => (
                 <button key={key} type="button" className={tema === key ? 'chip is-on' : 'chip'} aria-pressed={tema === key} onClick={() => { setTema(key); setLimite(12); }}>
@@ -454,15 +470,28 @@ export default function Home() {
               </label>
             </div>
 
-            <div className="grid" key={`${tipo}-${tema}-${ano}-${ordenacao}-${busca}`}>
+            <div className="grid" key={`${tipo}-${tema}-${ano}-${ordenacao}-${busca}-${soAprovados}`}>
               {materiasFiltradas.slice(0, limite).map((m, i) => (
-                <article className="card spot" key={m.id} style={{ animationDelay: `${(i % 12) * 0.035}s` }}>
+                <article className={m.aprovado ? 'card spot is-aprovado' : 'card spot'} key={m.id} style={{ animationDelay: `${(i % 12) * 0.035}s` }}>
                   <div className="card-top">
                     <span className={`tag ${m.tipo === 'PL' ? 'is-pl' : 'is-ind'}`}>{m.tipo === 'PL' ? 'Projeto de Lei' : 'Indicação'}</span>
-                    <span className={`status ${m.emTramitacao ? 'is-live' : ''}`}>{m.emTramitacao ? 'Em tramitação' : 'Tramitação encerrada'}</span>
+                    {m.aprovado
+                      ? <span className="selo"><Check className="ico" /> {m.lei ? 'Virou lei' : 'Aprovado'}</span>
+                      : <span className={`status ${m.emTramitacao ? 'is-live' : ''}`}>{m.emTramitacao ? 'Em tramitação' : 'Tramitação encerrada'}</span>}
                   </div>
                   <h3>{m.tipo === 'PL' ? 'Projeto de Lei' : 'Indicação'} nº {m.numero}/{m.ano}</h3>
                   <p>{m.ementa}</p>
+                  {m.aprovado && (
+                    <div className="aprovacao">
+                      <span className="aprovacao-ico"><Star className="ico" /></span>
+                      <span className="aprovacao-txt">
+                        <b>Projeto aprovado{m.dataAprovacao ? ` em ${new Date(`${m.dataAprovacao}T12:00:00`).toLocaleDateString('pt-BR')}` : ''}</b>
+                        {m.lei
+                          ? <a href={m.lei.url} target="_blank" rel="noreferrer">{m.lei.nome} <ArrowUpRight className="ico" /></a>
+                          : <small>pela Assembleia Legislativa de Roraima</small>}
+                      </span>
+                    </div>
+                  )}
                   <div className="card-meta">
                     <span><Calendar className="ico" /> {new Date(`${m.dataApresentacao}T12:00:00`).toLocaleDateString('pt-BR')}</span>
                     {!m.primeiroAutor && <span className="coauthor">Coautoria</span>}
