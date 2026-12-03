@@ -41,7 +41,9 @@ type TemaKey = (typeof TEMAS)[number]['key'] | 'TODOS';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fmt = (n: number) => n.toLocaleString('pt-BR');
-const materiasIndex = materiasData.materias.map((m) => ({ ...m, _t: norm(`${m.tipo} ${m.numero} ${m.ano} ${m.ementa}`) }));
+type Dados = typeof materiasData;
+const indexar = (d: Dados) => d.materias.map((m) => ({ ...m, _t: norm(`${m.tipo} ${m.numero} ${m.ano} ${m.ementa}`) }));
+const ATUALIZA_MS = 5 * 60 * 1000; // busca dados novos do SAPL a cada 5 minutos
 const matchTema = (texto: string, tema: TemaKey) => tema === 'TODOS' || TEMAS.find((t) => t.key === tema)!.terms.some((term) => texto.includes(term));
 
 export default function Home() {
@@ -55,11 +57,36 @@ export default function Home() {
   const [ordenacao, setOrdenacao] = useState('RECENTES');
   const [limite, setLimite] = useState(12);
   const heroRef = useRef<HTMLElement>(null);
+  const [dados, setDados] = useState<Dados>(materiasData);
+  const materiasIndex = useMemo(() => indexar(dados), [dados]);
 
-  const anos = useMemo(() => [...new Set(materiasData.materias.map((m) => m.ano))].sort((a, b) => b - a), []);
+  // Dados ao vivo do SAPL (o JSON empacotado aparece até a resposta chegar)
+  useEffect(() => {
+    let vivo = true;
+    const carregar = async () => {
+      try {
+        const res = await fetch('/api/materias', { cache: 'no-store' });
+        if (!res.ok) return;
+        const novo: Dados = await res.json();
+        if (vivo && novo?.materias?.length) setDados(novo);
+      } catch { /* mantém os dados atuais */ }
+    };
+    carregar();
+    const id = window.setInterval(carregar, ATUALIZA_MS);
+    const aoVoltar = () => { if (document.visibilityState === 'visible') carregar(); };
+    document.addEventListener('visibilitychange', aoVoltar);
+    return () => { vivo = false; window.clearInterval(id); document.removeEventListener('visibilitychange', aoVoltar); };
+  }, []);
+
+  // Contadores que já terminaram a animação acompanham os números novos
+  useEffect(() => {
+    document.querySelectorAll<HTMLElement>('[data-count][data-done]').forEach((el) => { el.textContent = fmt(Number(el.dataset.count)); });
+  }, [dados]);
+
+  const anos = useMemo(() => [...new Set(dados.materias.map((m) => m.ano))].sort((a, b) => b - a), [dados]);
   const contagemTemas = useMemo(
     () => Object.fromEntries(TEMAS.map((t) => [t.key, materiasIndex.filter((m) => matchTema(m._t, t.key)).length])),
-    [],
+    [materiasIndex],
   );
 
   const materiasFiltradas = useMemo(() => {
@@ -74,7 +101,7 @@ export default function Home() {
       if (ordenacao === 'NUMERO') return a.numero - b.numero || b.ano - a.ano;
       return b.dataApresentacao.localeCompare(a.dataApresentacao) || b.numero - a.numero;
     });
-  }, [ano, busca, ordenacao, tipo, tema]);
+  }, [ano, busca, materiasIndex, ordenacao, tipo, tema]);
 
   function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -126,14 +153,14 @@ export default function Home() {
         if (!e.isIntersecting) return;
         const el = e.target as HTMLElement;
         counters.unobserve(el);
-        const end = Number(el.dataset.count);
-        if (reduce) { el.textContent = fmt(end); return; }
+        if (reduce) { el.textContent = fmt(Number(el.dataset.count)); el.dataset.done = '1'; return; }
         const t0 = performance.now();
         const dur = 1800;
         const step = (t: number) => {
           const p = Math.min((t - t0) / dur, 1);
-          el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 4))));
+          el.textContent = fmt(Math.round(Number(el.dataset.count) * (1 - Math.pow(1 - p, 4))));
           if (p < 1) requestAnimationFrame(step);
+          else el.dataset.done = '1';
         };
         requestAnimationFrame(step);
       });
@@ -185,7 +212,7 @@ export default function Home() {
     return () => window.removeEventListener('keydown', esc);
   }, [menuOpen]);
 
-  const atualizado = new Date(materiasData.generatedAt).toLocaleDateString('pt-BR');
+  const atualizado = new Date(dados.generatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   const tipos = [
     { v: 'TODOS', l: 'Todas' },
     { v: 'PL', l: 'Projetos de Lei' },
@@ -262,8 +289,8 @@ export default function Home() {
             </div>
             <ul className="hero-proof reveal-up" style={{ animationDelay: '.55s' }} aria-label="Destaques">
               <li><b>31</b><span>anos de<br />atuação</span></li>
-              <li><b>{fmt(materiasData.totals.total)}</b><span>matérias<br />apresentadas</span></li>
-              <li><b>{fmt(materiasData.totals.projetos)}</b><span>projetos<br />de lei</span></li>
+              <li><b>{fmt(dados.totals.total)}</b><span>matérias<br />apresentadas</span></li>
+              <li><b>{fmt(dados.totals.projetos)}</b><span>projetos<br />de lei</span></li>
             </ul>
           </div>
 
@@ -371,7 +398,7 @@ export default function Home() {
                 Acompanhe todas as matérias de autoria e coautoria da deputada Aurelina Medeiros registradas no
                 Sistema de Apoio ao Processo Legislativo da Assembleia de Roraima.
               </p>
-              <a className="btn btn-blue magnetic" href={materiasData.source} target="_blank" rel="noreferrer">
+              <a className="btn btn-blue magnetic" href={dados.source} target="_blank" rel="noreferrer">
                 <Doc className="ico" /> <span>Ver fonte oficial</span> <ArrowUpRight className="ico" />
               </a>
             </div>
@@ -379,9 +406,9 @@ export default function Home() {
           </div>
 
           <div className="stats" data-reveal>
-            <div className="stat spot s-blue"><span className="stat-ico"><Doc /></span><p><strong data-count={materiasData.totals.total}>0</strong><b>Matérias</b><small>registradas</small></p></div>
-            <div className="stat spot s-green"><span className="stat-ico"><Scale /></span><p><strong data-count={materiasData.totals.projetos}>0</strong><b>Projetos de Lei</b><small>apresentados</small></p></div>
-            <div className="stat spot s-purple"><span className="stat-ico"><Bulb /></span><p><strong data-count={materiasData.totals.indicacoes}>0</strong><b>Indicações</b><small>realizadas</small></p></div>
+            <div className="stat spot s-blue"><span className="stat-ico"><Doc /></span><p><strong data-count={dados.totals.total}>0</strong><b>Matérias</b><small>registradas</small></p></div>
+            <div className="stat spot s-green"><span className="stat-ico"><Scale /></span><p><strong data-count={dados.totals.projetos}>0</strong><b>Projetos de Lei</b><small>apresentados</small></p></div>
+            <div className="stat spot s-purple"><span className="stat-ico"><Bulb /></span><p><strong data-count={dados.totals.indicacoes}>0</strong><b>Indicações</b><small>realizadas</small></p></div>
             <div className="stat spot s-gold"><span className="stat-ico"><Calendar /></span><p><strong data-count={31}>0</strong><b>Anos de atuação</b><small>dedicada a Roraima</small></p></div>
           </div>
 
@@ -514,7 +541,7 @@ export default function Home() {
 
             <section className="footer-col">
               <h3>Informações oficiais</h3>
-              <a className="official" href={materiasData.source} target="_blank" rel="noreferrer">
+              <a className="official" href={dados.source} target="_blank" rel="noreferrer">
                 <Doc className="ico" /><span><b>SAPL / ALE-RR</b><small>Matérias da parlamentar</small></span><ArrowUpRight className="ico" />
               </a>
               <a className="official" href={INSTAGRAM} target="_blank" rel="noreferrer">
