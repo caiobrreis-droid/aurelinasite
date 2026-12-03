@@ -53,7 +53,7 @@ export default function Home() {
   const [busca, setBusca] = useState('');
   const [tipo, setTipo] = useState<'TODOS' | 'PL' | 'IND'>('TODOS');
   const [tema, setTema] = useState<TemaKey>('TODOS');
-  const [soAprovados, setSoAprovados] = useState(false);
+  const [situacao, setSituacao] = useState<'TODOS' | 'APROVADOS' | 'LEI'>('TODOS');
   const [ano, setAno] = useState('TODOS');
   const [ordenacao, setOrdenacao] = useState('RECENTES');
   const [limite, setLimite] = useState(12);
@@ -82,6 +82,7 @@ export default function Home() {
     document.querySelectorAll<HTMLElement>('[data-count][data-done]').forEach((el) => { el.textContent = fmt(Number(el.dataset.count)); });
   }, [dados]);
 
+  const totalLeis = useMemo(() => dados.materias.filter((m) => m.lei).length, [dados]);
   const anos = useMemo(() => [...new Set(dados.materias.map((m) => m.ano))].sort((a, b) => b - a), [dados]);
   const contagemTemas = useMemo(
     () => Object.fromEntries(TEMAS.map((t) => [t.key, materiasIndex.filter((m) => matchTema(m._t, t.key)).length])),
@@ -92,7 +93,7 @@ export default function Home() {
     const termo = norm(busca.trim());
     const lista = materiasIndex.filter((m) =>
       (tipo === 'TODOS' || m.tipo === tipo)
-      && (!soAprovados || m.aprovado)
+      && (situacao === 'TODOS' || (situacao === 'LEI' ? Boolean(m.lei) : m.aprovado))
       && (ano === 'TODOS' || m.ano === Number(ano))
       && matchTema(m._t, tema)
       && (!termo || m._t.includes(termo)));
@@ -101,7 +102,7 @@ export default function Home() {
       if (ordenacao === 'NUMERO') return a.numero - b.numero || b.ano - a.ano;
       return b.dataApresentacao.localeCompare(a.dataApresentacao) || b.numero - a.numero;
     });
-  }, [ano, busca, materiasIndex, ordenacao, soAprovados, tipo, tema]);
+  }, [ano, busca, materiasIndex, ordenacao, situacao, tipo, tema]);
 
   function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -111,7 +112,7 @@ export default function Home() {
   }
 
   function verAprovados() {
-    setSoAprovados(true);
+    setSituacao('APROVADOS');
     setTipo('TODOS');
     setTema('TODOS');
     setBusca('');
@@ -446,8 +447,11 @@ export default function Home() {
             </div>
 
             <div className="chips" role="group" aria-label="Filtrar por tema">
-              <button type="button" className={soAprovados ? 'chip chip-aprovados is-on' : 'chip chip-aprovados'} aria-pressed={soAprovados} onClick={() => { setSoAprovados((v) => !v); setLimite(12); }}>
+              <button type="button" className={situacao === 'APROVADOS' ? 'chip chip-aprovados is-on' : 'chip chip-aprovados'} aria-pressed={situacao === 'APROVADOS'} onClick={() => { setSituacao((v) => (v === 'APROVADOS' ? 'TODOS' : 'APROVADOS')); setLimite(12); }}>
                 <Star className="ico" /> Só aprovados <span className="chip-count">{fmt(dados.totals.aprovados)}</span>
+              </button>
+              <button type="button" className={situacao === 'LEI' ? 'chip chip-aprovados is-on' : 'chip chip-aprovados'} aria-pressed={situacao === 'LEI'} onClick={() => { setSituacao((v) => (v === 'LEI' ? 'TODOS' : 'LEI')); setLimite(12); }}>
+                <Scale className="ico" /> Viraram lei <span className="chip-count">{fmt(totalLeis)}</span>
               </button>
               <span className="chips-sep" aria-hidden="true" />
               <button type="button" className={tema === 'TODOS' ? 'chip is-on' : 'chip'} aria-pressed={tema === 'TODOS'} onClick={() => { setTema('TODOS'); setLimite(12); }}>Todos os temas</button>
@@ -470,7 +474,7 @@ export default function Home() {
               </label>
             </div>
 
-            <div className="grid" key={`${tipo}-${tema}-${ano}-${ordenacao}-${busca}-${soAprovados}`}>
+            <div className="grid" key={`${tipo}-${tema}-${ano}-${ordenacao}-${busca}-${situacao}`}>
               {materiasFiltradas.slice(0, limite).map((m, i) => (
                 <article className={m.aprovado ? 'card spot is-aprovado' : 'card spot'} key={m.id} style={{ animationDelay: `${(i % 12) * 0.035}s` }}>
                   <div className="card-top">
