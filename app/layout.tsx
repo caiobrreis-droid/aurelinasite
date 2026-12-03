@@ -25,6 +25,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Manrope:wght@400;500;600;700;800&display=swap"
         />
+        <link rel="preload" as="image" href="/images/hero-roraima.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/images/aurelina-foto.png" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
       <body>{children}</body>

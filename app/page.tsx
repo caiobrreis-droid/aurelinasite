@@ -307,7 +307,7 @@ export default function Home() {
           <div className="hero-portrait reveal-zoom" style={{ animationDelay: '.25s' }}>
             <div className="halo" aria-hidden="true" />
             <div className="arch">
-              <div className="arch-photo" role="img" aria-label="Foto de Aurelina Medeiros sorrindo, de blusa azul" />
+              <div className="arch-photo" role="img" aria-label="Foto oficial de Aurelina Medeiros sorrindo, de blazer branco, no plenário" />
             </div>
             <div className="nameplate" aria-hidden="true">
               <small>DEPUTADA ESTADUAL</small>
