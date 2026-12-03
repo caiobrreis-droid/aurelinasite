@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import materiasData from './materias.json';
 import HeroBackdrop from './HeroBackdrop';
+import { buscarSapl, type Dados } from './sapl';
 import {
   Arrow, ArrowUpRight, Bulb, Calendar, Cap, Check, Doc, Facebook, Hands, Heart, Instagram,
   Leaf, People, Road, Scale, Search, Shield, Star, Whatsapp, Youtube,
@@ -41,7 +42,6 @@ type TemaKey = (typeof TEMAS)[number]['key'] | 'TODOS';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const fmt = (n: number) => n.toLocaleString('pt-BR');
-type Dados = typeof materiasData;
 const indexar = (d: Dados) => d.materias.map((m) => ({ ...m, _t: norm(`${m.tipo} ${m.numero} ${m.ano} ${m.ementa}`) }));
 const ATUALIZA_MS = 5 * 60 * 1000; // busca dados novos do SAPL a cada 5 minutos
 const matchTema = (texto: string, tema: TemaKey) => tema === 'TODOS' || TEMAS.find((t) => t.key === tema)!.terms.some((term) => texto.includes(term));
@@ -65,10 +65,8 @@ export default function Home() {
     let vivo = true;
     const carregar = async () => {
       try {
-        const res = await fetch('/api/materias', { cache: 'no-store' });
-        if (!res.ok) return;
-        const novo: Dados = await res.json();
-        if (vivo && novo?.materias?.length) setDados(novo);
+        const novo = await buscarSapl(materiasData);
+        if (vivo) setDados(novo);
       } catch { /* mantém os dados atuais */ }
     };
     carregar();
