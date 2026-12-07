@@ -26,13 +26,8 @@
 .baixe-btn-center { display: flex; width: fit-content; margin: 36px auto 0; }
 
 .baixe-fone { position: relative; display: flex; justify-content: center; }
-.fone { width: 250px; aspect-ratio: 9 / 18.5; padding: 10px; border-radius: 42px; background: linear-gradient(160deg, #2a3c66, #0b1736); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 85%), inset 0 0 0 2px rgb(255 255 255 / 10%); transform: rotate(-4deg); }
-.fone-tela { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 33px; background: radial-gradient(circle at 50% 35%, #1d6ae6, #0644ad 55%, #002668); }
-.fone-tela img { border-radius: 22px; box-shadow: 0 16px 30px -12px rgb(0 0 0 / 70%); animation: pulo 3.2s var(--ease) infinite; }
-.fone-tela strong { margin-top: 6px; font-size: 16px; }
-.fone-tela small { color: #bcd2f7; font-size: 12px; font-weight: 700; }
-@keyframes pulo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.baixe-qr { position: absolute; right: 0; bottom: -18px; display: flex; width: 170px; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 20px; background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 80%); transform: rotate(3deg); }
+.baixe-fone .aphone-stage { padding-bottom: 20px; }
+.baixe-qr { position: absolute; z-index: 2; right: -10px; bottom: 10px; display: flex; width: 170px; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 20px; background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 80%); transform: rotate(3deg); }
 .baixe-qr img { display: block; width: 124px; height: 124px; }
 
 .baixe-recursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1120px; margin: 0 auto; padding: 24px 24px 72px; }
@@ -70,7 +65,6 @@
   .baixe-ctas { justify-content: center; }
   .baixe-recursos { grid-template-columns: 1fr 1fr; }
   .baixe-qr { display: none; }
-  .fone { width: 200px; }
 }
 @media (max-width: 560px) {
   .baixe-recursos { grid-template-columns: 1fr; }
@@ -79,6 +73,5 @@
   .baixe-btn-center { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fone-tela img { animation: none; }
   .lista-passos li { opacity: 1; animation: none; }
 }

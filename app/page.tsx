@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import materiasData from './materias.json';
 import HeroBackdrop from './HeroBackdrop';
+import AppPhone from './AppPhone';
 import { buscarSapl, type Dados } from './sapl';
 import {
   Arrow, ArrowUpRight, Bulb, Calendar, Cap, Check, Doc, Facebook, Hands, Heart, Instagram,
@@ -526,15 +527,23 @@ export default function Home() {
       </section>
 
       {/* ───────────── APP ───────────── */}
-      <section className="app-banner" aria-labelledby="app-banner-title">
-        <div className="wrap app-banner-in" data-reveal>
-          <img src="/icons/aurelina-v2-192.png" alt="" width={88} height={88} />
-          <div className="app-banner-txt">
-            <p className="eyebrow">Novo · grátis</p>
-            <h2 id="app-banner-title">Baixe nosso app</h2>
-            <p>Registre demandas da sua comunidade, acompanhe indicações e veja a agenda do Gabinete Itinerante direto do celular.</p>
+      <section id="app" className="app-destaque" aria-labelledby="app-titulo">
+        <div className="wrap app-destaque-in">
+          <div className="app-destaque-txt" data-reveal>
+            <p className="eyebrow">App oficial do gabinete</p>
+            <h2 id="app-titulo">O gabinete na <em>palma</em> da sua mão.</h2>
+            <p className="app-destaque-lead">Participar ficou mais fácil. Um canal direto com a deputada Aurelina Medeiros para enviar demandas da sua comunidade e acompanhar cada etapa, onde você estiver.</p>
+            <ol className="app-passos">
+              <li><span>01</span><div><b>Envie sua demanda</b><small>Conte o que sua rua, bairro ou comunidade precisa. Informe o local e envie fotos.</small></div></li>
+              <li><span>02</span><div><b>O gabinete acompanha</b><small>A equipe analisa e atualiza o andamento e os encaminhamentos.</small></div></li>
+              <li><span>03</span><div><b>Você fica por dentro</b><small>Consulte seu protocolo e acompanhe tudo pelo celular.</small></div></li>
+            </ol>
+            <div className="app-destaque-ctas">
+              <a className="btn btn-gold magnetic" href="/baixe-o-app"><span>Baixe o app</span> <Arrow className="ico" /></a>
+              <span className="app-destaque-nota">Grátis · Android e iPhone</span>
+            </div>
           </div>
-          <a className="btn btn-gold magnetic" href="/baixe-o-app"><span>Baixe o app</span> <Arrow className="ico" /></a>
+          <AppPhone className="app-destaque-fone" />
         </div>
       </section>
 

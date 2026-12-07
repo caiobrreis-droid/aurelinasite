@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import { Arrow, Calendar, Check, Doc, People, Shield } from '../icons';
+import AppPhone from '../AppPhone';
 
 export const APP_URL = 'https://app-aurelina-production.up.railway.app/app';
 
@@ -72,14 +73,8 @@ export default function Guia() {
           </div>
         </div>
 
-        <div className="baixe-fone" aria-hidden="true">
-          <div className="fone">
-            <div className="fone-tela">
-              <img src="/icons/aurelina-v2-192.png" alt="" width={84} height={84} />
-              <strong>Aurelina</strong>
-              <small>Fala, Comunidade</small>
-            </div>
-          </div>
+        <div className="baixe-fone">
+          <AppPhone />
           <div className="baixe-qr">
             <img src="/qr-app.svg" alt="" width={124} height={124} />
             <span>Aponte a câmera do celular para abrir o app</span>
