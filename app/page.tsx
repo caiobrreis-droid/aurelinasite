@@ -247,6 +247,7 @@ export default function Home() {
             ))}
           </nav>
           <div className="topbar-actions">
+            <a className="btn btn-glass btn-sm magnetic btn-app" href="/baixe-o-app"><span>Baixe o app</span></a>
             <a className="btn btn-gold btn-sm magnetic" href={WHATSAPP} target="_blank" rel="noreferrer">
               <Whatsapp className="ico" /> <span>Fale com Aurelina</span>
             </a>
@@ -264,6 +265,9 @@ export default function Home() {
               <i>0{i + 1}</i>{n.label}
             </a>
           ))}
+          <a href="/baixe-o-app" tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: menuOpen ? `${0.08 + NAV.length * 0.05}s` : '0s' }}>
+            <i>0{NAV.length + 1}</i>Baixe o app
+          </a>
         </nav>
         <div className="sheet-socials">
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram" tabIndex={menuOpen ? 0 : -1}><Instagram /></a>
@@ -518,6 +522,19 @@ export default function Home() {
 
             <p className="note">Dados oficiais do SAPL/ALE-RR, atualizados em {atualizado}.</p>
           </div>
+        </div>
+      </section>
+
+      {/* ───────────── APP ───────────── */}
+      <section className="app-banner" aria-labelledby="app-banner-title">
+        <div className="wrap app-banner-in" data-reveal>
+          <img src="/icons/aurelina-v2-192.png" alt="" width={88} height={88} />
+          <div className="app-banner-txt">
+            <p className="eyebrow">Novo · grátis</p>
+            <h2 id="app-banner-title">Baixe nosso app</h2>
+            <p>Registre demandas da sua comunidade, acompanhe indicações e veja a agenda do Gabinete Itinerante direto do celular.</p>
+          </div>
+          <a className="btn btn-gold magnetic" href="/baixe-o-app"><span>Baixe o app</span> <Arrow className="ico" /></a>
         </div>
       </section>
 

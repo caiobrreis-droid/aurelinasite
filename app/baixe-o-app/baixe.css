@@ -1,0 +1,84 @@
+/* Página "Baixe o app": guia de instalação do App Aurelina */
+.baixe { min-height: 100vh; overflow-x: clip; background:
+  radial-gradient(900px 600px at 85% -10%, rgb(47 123 255 / 30%), transparent 65%),
+  radial-gradient(700px 500px at -10% 40%, rgb(255 212 0 / 8%), transparent 60%),
+  linear-gradient(180deg, var(--ink), #00215a 60%, #001a4d); }
+.baixe .ico { width: 18px; height: 18px; }
+.inline-ico { display: inline-block; width: 18px; height: 18px; margin: 0 2px; vertical-align: -4px; color: var(--gold); }
+
+.baixe-top { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 22px 24px; }
+.baixe-marca { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; line-height: 1; }
+.baixe-marca strong { font-family: var(--font-display); color: var(--gold); font-size: 24px; font-weight: 900; font-stretch: 118%; letter-spacing: -.02em; }
+.baixe-marca span { margin-top: 3px; font-size: 10px; font-weight: 800; letter-spacing: .4em; }
+.baixe-voltar { padding: 10px 16px; border-radius: 99px; color: #cfdcf5; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%); transition: background .2s; }
+.baixe-voltar:hover { background: rgb(255 255 255 / 8%); }
+
+.baixe-hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+.baixe-kicker { display: inline-block; margin: 0 0 18px; padding: 2px 0 2px 14px; border-left: 3px solid var(--gold); color: #cfdcf5; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.baixe h1 { margin: 0; font-family: var(--font-display); font-size: clamp(42px, 6vw, 76px); font-weight: 900; font-stretch: 108%; line-height: .98; letter-spacing: -.03em; }
+.baixe h1 em { display: block; color: var(--gold); font-style: normal; }
+.baixe-lead { max-width: 520px; margin: 22px 0 32px; color: #cfdcf5; font-size: 18px; line-height: 1.6; }
+.baixe-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.baixe-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 99px; background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, #f5c400); color: var(--ink); font-size: 16px; font-weight: 800; text-decoration: none; box-shadow: 0 14px 34px -10px rgb(255 212 0 / 65%), inset 0 -3px 0 rgb(0 0 0 / 12%); transition: transform .3s var(--ease), box-shadow .3s; }
+.baixe-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgb(255 212 0 / 75%), inset 0 -3px 0 rgb(0 0 0 / 12%); }
+.baixe-btn-ghost { background: rgb(255 255 255 / 6%); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%); }
+.baixe-btn-ghost:hover { background: rgb(255 255 255 / 12%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%); }
+.baixe-btn-center { display: flex; width: fit-content; margin: 36px auto 0; }
+
+.baixe-fone { position: relative; display: flex; justify-content: center; }
+.fone { width: 250px; aspect-ratio: 9 / 18.5; padding: 10px; border-radius: 42px; background: linear-gradient(160deg, #2a3c66, #0b1736); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 85%), inset 0 0 0 2px rgb(255 255 255 / 10%); transform: rotate(-4deg); }
+.fone-tela { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 33px; background: radial-gradient(circle at 50% 35%, #1d6ae6, #0644ad 55%, #002668); }
+.fone-tela img { border-radius: 22px; box-shadow: 0 16px 30px -12px rgb(0 0 0 / 70%); animation: pulo 3.2s var(--ease) infinite; }
+.fone-tela strong { margin-top: 6px; font-size: 16px; }
+.fone-tela small { color: #bcd2f7; font-size: 12px; font-weight: 700; }
+@keyframes pulo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.baixe-qr { position: absolute; right: 0; bottom: -18px; display: flex; width: 170px; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 20px; background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 80%); transform: rotate(3deg); }
+.baixe-qr img { display: block; width: 124px; height: 124px; }
+
+.baixe-recursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1120px; margin: 0 auto; padding: 24px 24px 72px; }
+.baixe-recursos article { padding: 22px; border-radius: var(--radius); background: rgb(255 255 255 / 5%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
+.rec-ico { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 14px; border-radius: 13px; background: linear-gradient(135deg, var(--gold-2), #f0b400); color: var(--ink); }
+.baixe-recursos h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+.baixe-recursos p { margin: 0; color: #b9c9e8; font-size: 14px; line-height: 1.5; }
+
+.baixe-passos { max-width: 760px; margin: 0 auto; padding: 56px 24px 64px; border-radius: 32px; background: #fff; color: var(--ink); box-shadow: 0 40px 90px -40px rgb(0 0 0 / 70%); }
+.baixe-passos > h2 { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -.02em; text-align: center; }
+.sistemas { display: grid; grid-template-columns: 1fr 1fr; width: min(340px, 100%); margin: 24px auto 32px; padding: 5px; border-radius: 16px; background: #eef3fb; }
+.sistemas button { height: 46px; border: 0; border-radius: 12px; background: none; color: #5b6b8c; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; }
+.sistemas button.on { background: linear-gradient(180deg, #1a64dc, var(--blue)); color: #fff; box-shadow: 0 8px 18px -8px rgb(7 80 196 / 80%); }
+.lista-passos { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.lista-passos li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border-radius: 18px; background: #f6f9fe; box-shadow: inset 0 0 0 1px #e3ebf7; opacity: 0; animation: passoIn .5s var(--ease) forwards; }
+.lista-passos li:last-child { background: linear-gradient(135deg, #fffaf0, #fff); box-shadow: inset 0 0 0 1px rgb(201 148 0 / 35%); }
+@keyframes passoIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.num { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--navy); color: var(--gold); font-family: var(--font-display); font-size: 18px; font-weight: 900; }
+.lista-passos li:last-child .num { background: linear-gradient(135deg, var(--gold-2), #f0b400); color: var(--ink); }
+.lista-passos h3 { margin: 2px 0 4px; color: var(--navy); font-size: 17px; font-weight: 800; }
+.lista-passos p { margin: 0; color: #43557a; font-size: 15px; line-height: 1.55; }
+.lista-passos .inline-ico { color: var(--blue); }
+
+.baixe-faq { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; padding: 48px 24px 24px; }
+.baixe-faq details { padding: 18px 22px; border-radius: 16px; background: rgb(255 255 255 / 5%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
+.baixe-faq summary { font-weight: 800; cursor: pointer; }
+.baixe-faq p { margin: 10px 0 0; color: #b9c9e8; line-height: 1.55; }
+.baixe-rodape { padding: 32px 24px 48px; text-align: center; }
+.baixe-rodape a { color: #8fa6cf; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .baixe-hero { grid-template-columns: 1fr; gap: 56px; padding-top: 16px; text-align: center; }
+  .baixe-kicker { border-left: 0; padding-left: 0; }
+  .baixe-lead { margin-inline: auto; }
+  .baixe-ctas { justify-content: center; }
+  .baixe-recursos { grid-template-columns: 1fr 1fr; }
+  .baixe-qr { display: none; }
+  .fone { width: 200px; }
+}
+@media (max-width: 560px) {
+  .baixe-recursos { grid-template-columns: 1fr; }
+  .baixe-passos { margin-inline: 12px; padding: 40px 16px 44px; border-radius: 26px; }
+  .baixe-btn { width: 100%; }
+  .baixe-btn-center { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fone-tela img { animation: none; }
+  .lista-passos li { opacity: 1; animation: none; }
+}
